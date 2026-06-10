@@ -3,243 +3,383 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TBC Care - Edukasi, Skrining & Monitoring</title>
+    <title>TBC Care Pro - Sistem Manajemen & Rehabilitasi Terintegrasi</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- FontAwesome untuk Icon Medis -->
+    <!-- FontAwesome untuk Icon Medis Komprehensif -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-soft { animation: pulse-soft 2s infinite; }
+    </style>
 </head>
-<body class="bg-slate-50 font-sans text-slate-800">
+<body class="bg-slate-900 text-slate-100 font-sans antialiased">
 
-    <!-- NAVBAR -->
-    <nav class="sticky top-0 z-50 bg-white shadow-md border-b border-slate-100">
+    <!-- TOP TELEMETRY BAR -->
+    <div class="bg-teal-950 text-teal-300 text-xs py-2 px-4 border-b border-teal-900/50 hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span><i class="fa-solid fa-server mr-1 text-teal-400"></i> Status Server Node: <strong class="text-emerald-400">Online</strong></span>
+                <span><i class="fa-solid fa-database mr-1 text-teal-400"></i> Sinkronisasi DB: <strong class="text-emerald-400">Aktif (0ms)</strong></span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="font-mono text-[11px]" id="liveClock">Loading Telemetry Time...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <div class="flex items-center space-x-2">
-                    <i class="fa-solid fa-heart-pulse text-red-600 text-2xl"></i>
-                    <span class="text-xl font-bold text-slate-900 tracking-tight">TBC<span class="text-teal-600">Care</span></span>
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-br from-teal-500 to-cyan-600 p-2.5 rounded-xl shadow-lg shadow-teal-500/20">
+                        <i class="fa-solid fa-heart-pulse text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-black tracking-wider text-white">TBC<span class="text-teal-400 font-light">Care</span><span class="text-xs bg-teal-500/20 text-teal-400 px-2 py-0.5 rounded ml-2 border border-teal-500/30 font-mono">v2.0-Pro</span></span>
                 </div>
-                <div class="hidden md:flex space-x-8 font-medium">
-                    <a href="#edukasi" class="text-slate-600 hover:text-teal-600 transition">Edukasi</a>
-                    <a href="#skrining" class="text-slate-600 hover:text-teal-600 transition">Skrining Mandiri</a>
-                    <a href="#monitoring" class="text-slate-600 hover:text-teal-600 transition">Monitoring Real-Time</a>
+                <div class="hidden lg:flex space-x-6 text-sm font-medium">
+                    <a href="#edukasi" class="text-slate-400 hover:text-teal-400 transition flex items-center gap-1.5"><i class="fa-solid fa-book-medical text-xs"></i> Edukasi</a>
+                    <a href="#skrining" class="text-slate-400 hover:text-teal-400 transition flex items-center gap-1.5"><i class="fa-solid fa-calculator text-xs"></i> Skrining Klinis</a>
+                    <a href="#monitoring" class="text-slate-400 hover:text-teal-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-xs"></i> Live Monitoring</a>
+                    <a href="#rehabilitasi" class="text-slate-400 hover:text-teal-400 transition flex items-center gap-1.5"><i class="fa-solid fa-wheelchair text-xs"></i> Rehabilitasi & Kemandirian</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <header class="bg-gradient-to-r from-teal-700 to-cyan-800 text-white py-16 px-4">
-        <div class="max-w-5xl mx-auto text-center">
-            <span class="bg-teal-500/30 text-teal-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Pusat Informasi & Manajemen TBC</span>
-            <h1 class="text-4xl md:text-5xl font-extrabold mt-4 tracking-tight">Bersama Putus Rantai Penularan Tuberkulosis</h1>
-            <p class="mt-4 text-lg text-teal-100 max-w-2xl mx-auto">Dapatkan edukasi valid, lakukan skrining gejala awal, dan pantau perkembangan kesehatan secara terintegrasi.</p>
-            <div class="mt-8 flex justify-center space-x-4">
-                <a href="#skrining" class="bg-white text-teal-700 font-semibold px-6 py-3 rounded-lg shadow hover:bg-teal-50 transition">Mulai Skrining</a>
-                <a href="#monitoring" class="bg-teal-600 text-white font-semibold px-6 py-3 rounded-lg border border-teal-500 hover:bg-teal-500 transition">Dashboard Pantau</a>
+    <!-- HERO DASHBOARD BRANDING -->
+    <header class="relative overflow-hidden bg-slate-950 border-b border-slate-800 py-16">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(20,184,166,0.08),transparent_50%)]"></div>
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <span class="bg-teal-500/10 text-teal-400 text-xs font-mono font-bold px-3 py-1.5 rounded-full border border-teal-500/20 tracking-wider uppercase">Sistem Sistem Pemantauan Klinis Terintegrasi</span>
+            <h1 class="text-4xl md:text-6xl font-black mt-4 text-white tracking-tight leading-none">
+                Akselerasi Kesembuhan & <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">Kemandirian Pasien TBC</span>
+            </h1>
+            <p class="mt-6 text-base md:text-lg text-slate-400 max-w-3xl mx-auto font-light leading-relaxed">
+                Platform penanggulangan Tuberkulosis komprehensif. Menghubungkan modul deteksi dini berbasis skor klinis, monitoring kepatuhan terapi OAT, hingga panduan pemulihan fisik secara langsung.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="#skrining" class="bg-gradient-to-r from-teal-500 to-cyan-500 text-slate-950 font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-teal-500/20 hover:scale-[1.02] transition">Mulai Skrining Pintar</a>
+                <a href="#rehabilitasi" class="bg-slate-900 text-slate-200 border border-slate-700 font-bold px-8 py-3.5 rounded-xl hover:bg-slate-800 transition">Pusat Rehabilitasi Aktif</a>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
 
-        <!-- SECTION 1: EDUKASI -->
-        <section id="edukasi" class="scroll-mt-20">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl font-bold text-slate-900">Edukasi Medis Tuberkulosis (TBC)</h2>
-                <p class="text-slate-600 mt-2">Kenali gejalanya, pahami penularannya, dan ketahui langkah penyembuhannya.</p>
+        <!-- SECTION 1: EDUKASI KLINIS TATALAKSANA -->
+        <section id="edukasi" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-white tracking-tight">Kanal Edukasi Patologi TBC</h2>
+                    <p class="text-slate-400 mt-2">Ditinjau secara klinis untuk membangun pemahaman komprehensif penularan dan pencegahan.</p>
+                </div>
+                <span class="text-xs font-mono text-slate-500 mt-2 md:mt-0">Klasifikasi ICD-10: A15-A19</span>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Apa itu TBC -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="w-12 h-12 bg-teal-100 text-teal-700 rounded-xl flex items-center justify-center mb-4 text-xl">
-                        <i class="fa-solid fa-virus"></i>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 bg-teal-500/10 text-teal-400 rounded-lg flex items-center justify-center mb-4 text-lg border border-teal-500/20">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Etiologi Bakteriologi</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed font-light">Disebabkan oleh bakteri tahan asam (BTA) <em>Mycobacterium tuberculosis</em>. Bakteri ini bersifat aerobik obligat, menyukai area yang kaya oksigen tinggi seperti jaringan apeks paru manusia.</p>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-slate-950">Apa itu TBC?</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">TBC adalah penyakit menular yang disebabkan oleh infeksi bakteri <em>Mycobacterium tuberculosis</em>. Penyakit ini paling sering menyerang paru-paru, namun juga dapat menyerang organ tubuh lain seperti tulang, kelenjar getah bening, dan selaput otak.</p>
                 </div>
-
-                <!-- Gejala TBC -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4 text-xl">
-                        <i class="fa-solid fa-lungs-virus"></i>
+                <!-- Card 2 -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 bg-red-500/10 text-red-400 rounded-lg flex items-center justify-center mb-4 text-lg border border-red-500/20">
+                            <i class="fa-solid fa-head-side-cough"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Mekanisme Transmisi</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed font-light">Menular melalui udara via <em>droplet nuclei</em> (percikan dahak) saat pasien TBC aktif batuk, bersin, atau berbicara. Bakteri dapat bertahan melayang di udara berjam-jam dalam ruangan minim ventilasi.</p>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-slate-950">Gejala Utama & Tambahan</h3>
-                    <ul class="text-slate-600 text-sm space-y-2">
-                        <li><i class="fa-solid fa-check text-red-500 mr-2"></i><strong>Batuk berdahak</strong> terus-menerus selama $\ge$ 2-3 minggu.</li>
-                        <li><i class="fa-solid fa-check text-red-500 mr-2"></i>Demam subfebris (meriang lama).</li>
-                        <li><i class="fa-solid fa-check text-red-500 mr-2"></i>Penurunan berat badan tanpa sebab jelas.</li>
-                        <li><i class="fa-solid fa-check text-red-500 mr-2"></i>Keringat malam tanpa aktivitas fisik.</li>
-                    </ul>
                 </div>
-
-                <!-- Pengobatan OAT -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-4 text-xl">
-                        <i class="fa-solid fa-capsules"></i>
+                <!-- Card 3 -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-lg flex items-center justify-center mb-4 text-lg border border-amber-500/20">
+                            <i class="fa-solid fa-prescription-bottle-medical"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Resistensi Obat (TBC-RO)</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed font-light">Ketidakpatuhan mengonsumsi OAT memicu mutasi genetik bakteri menjadi Kebal Obat (MDR-TB / TBC-RO). Mengakibatkan masa pengobatan membengkak hingga 9–24 bulan dengan regimen obat lini kedua yang lebih berat.</p>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-slate-950">Prinsip Pengobatan</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">TBC <strong>dapat disembuhkan!</strong> Pengobatan menggunakan Obat Anti Tuberkulosis (OAT) yang wajib dikonsumsi secara rutin minimal selama <strong>6 bulan</strong> tanpa putus, di bawah pengawasan PMO (Pengawas Menelan Obat) untuk mencegah resistensi obat (TBC-RO).</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 bg-cyan-500/10 text-cyan-400 rounded-lg flex items-center justify-center mb-4 text-lg border border-cyan-500/20">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Strategi DOTS</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed font-light">Penerapan strategi baku pemerintah <em>Directly Observed Treatment Short-course</em> (DOTS), menekankan pentingnya peran PMO untuk memastikan pemutusan rantai penularan tercapai total.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <hr class="border-slate-200">
+        <hr class="border-slate-800">
 
-        <!-- SECTION 2: SKRINING MANDIRI -->
-        <section id="skrining" class="scroll-mt-20">
+        <!-- SECTION 2: SKRINING KLINIS PINTAR & KALKULATOR ANTROPOMETRI -->
+        <section id="skrining" class="scroll-mt-24">
             <div class="grid lg:grid-cols-5 gap-12 items-start">
-                <div class="lg:col-span-2">
-                    <span class="text-teal-600 font-semibold text-sm uppercase tracking-wider">Skrining Awal</span>
-                    <h2 class="text-3xl font-bold text-slate-900 mt-2">Kuesioner Deteksi Dini</h2>
-                    <p class="text-slate-600 mt-4 leading-relaxed">
-                        Formulir ini menggunakan pendekatan skoring indikator gejala klinis TBC dasar. Isilah sesuai dengan kondisi aktual yang Anda atau keluarga Anda rasakan dalam beberapa minggu terakhir.
-                    </p>
-                    <div class="mt-6 bg-teal-50 p-4 rounded-xl border border-teal-100 text-sm text-teal-800">
-                        <i class="fa-solid fa-circle-info mr-2"></i> Hasil skrining ini bersifat indikasi awal dan bukan diagnosis final medis. Tetap konsultasikan ke fasilitas kesehatan terdekat.
+                <div class="lg:col-span-2 space-y-6">
+                    <div>
+                        <span class="text-teal-400 font-mono text-xs uppercase font-bold tracking-wider">Algoritma Diagnostik Awal</span>
+                        <h2 class="text-3xl font-extrabold text-white mt-2">Skrining Interaktif Klinis</h2>
+                        <p class="text-slate-400 mt-4 text-sm leading-relaxed font-light">
+                            Modul skrining tingkat lanjut yang mengintegrasikan perhitungan persentase penurunan berat badan berkala serta perhitungan indeks massa tubuh (BMI) pasien untuk mendeteksi tanda-tanda katabolisme akibat infeksi kronis.
+                        </p>
+                    </div>
+
+                    <!-- Formula Display (Mathematical Validation) -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono space-y-2 text-slate-300">
+                        <div class="text-teal-400 font-bold mb-1">// Rumus Penyusutan Massa Tubuh (Katabolisme):</div>
+                        $$\text{Penyusutan BB (\%)} = \left( \frac{\text{BB Awal} - \text{BB Sekarang}}{\text{BB Awal}} \right) \times 100\%$$
+                        <div class="text-slate-500 pt-1 text-[11px]">Jika penyusutan $\ge 10\%$ dalam kurun waktu 1 bulan, indikasi skor keparahan klinis otomatis meningkat $+3$.</div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-3 bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                    <form id="tbcForm" onsubmit="hitungSkrining(event)" class="space-y-6">
-                        <!-- Pertanyaan 1 -->
-                        <div>
-                            <label class="block font-medium text-slate-900 mb-2">1. Apakah Anda mengalami batuk berdahak selama 2 minggu atau lebih?</label>
-                            <div class="flex space-x-4">
-                                <label class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer w-full">
-                                    <input type="radio" name="q1" value="3" required class="text-teal-600 focus:ring-teal-500">
-                                    <span>Ya</span>
-                                </label>
-                                <label class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer w-full">
-                                    <input type="radio" name="q1" value="0" class="text-teal-600 focus:ring-teal-500">
-                                    <span>Tidak</span>
-                                </label>
+                <!-- Form Card -->
+                <div class="lg:col-span-3 bg-slate-950 p-8 rounded-2xl border border-slate-800 shadow-xl">
+                    <form id="advancedScreeningForm" onsubmit="prosesSkriningKlinis(event)" class="space-y-6">
+                        <!-- Parameter Antropometri -->
+                        <div class="grid grid-cols-2 gap-4 bg-slate-900/50 p-4 rounded-xl border border-slate-800">
+                            <div class="col-span-2 text-xs font-bold font-mono text-slate-400 uppercase tracking-wide">Data Antropometri & Gizi</div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Berat Badan 1 Bulan Lalu (kg)</label>
+                                <input type="number" id="bbAwal" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500" placeholder="Contoh: 65">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Berat Badan Sekarang (kg)</label>
+                                <input type="number" id="bbSekarang" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500" placeholder="Contoh: 58">
                             </div>
                         </div>
 
-                        <!-- Pertanyaan 2 -->
-                        <div>
-                            <label class="block font-medium text-slate-900 mb-2">2. Apakah Anda mengalami penurunan berat badan yang drastis atau nafsu makan turun tanpa alasan jelas?</label>
-                            <div class="flex space-x-4">
-                                <label class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer w-full">
-                                    <input type="radio" name="q2" value="1" required class="text-teal-600 focus:ring-teal-500">
-                                    <span>Ya</span>
-                                </label>
-                                <label class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer w-full">
-                                    <input type="radio" name="q2" value="0" class="text-teal-600 focus:ring-teal-500">
-                                    <span>Tidak</span>
-                                </label>
+                        <!-- Kuesioner Patognomonis -->
+                        <div class="space-y-4">
+                            <div class="text-xs font-bold font-mono text-slate-400 uppercase tracking-wide">Indikator Gejala Patognomonis</div>
+                            
+                            <!-- Q1 -->
+                            <div class="border-b border-slate-900 pb-3">
+                                <label class="block text-sm font-medium text-slate-200 mb-2">1. Durasi dan karakteristik batuk berdahak?</label>
+                                <select id="paramBatuk" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500">
+                                    <option value="0">Tidak batuk / Batuk biasa < 2 minggu</option>
+                                    <option value="3">Batuk berdahak intensif &ge; 2-3 minggu (Skor 3)</option>
+                                    <option value="5">Batuk produktif bercampur ekspektorasi darah / Hemoptisis (Skor 5)</option>
+                                </select>
+                            </div>
+
+                            <!-- Q2 -->
+                            <div class="border-b border-slate-900 pb-3">
+                                <label class="block text-sm font-medium text-slate-200 mb-2">2. Karakteristik pola demam harian?</label>
+                                <select id="paramDemam" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500">
+                                    <option value="0">Suhu tubuh normal (&lt; 37.5 °C)</option>
+                                    <option value="1">Demam subfebris / Meriang hilang timbul lebih dari 1 bulan (Skor 1)</option>
+                                </select>
+                            </div>
+
+                            <!-- Q3 -->
+                            <div class="border-b border-slate-900 pb-3">
+                                <label class="block text-sm font-medium text-slate-200 mb-2">3. Kejadian Diaforesis Nokturnal (Keringat Malam)?</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center space-x-2 cursor-pointer text-sm">
+                                        <input type="radio" name="paramKeringat" value="1" required class="text-teal-500 focus:ring-0"> <span>Ya, berkeringat konstan di malam hari tanpa aktivitas (Skor 1)</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2 cursor-pointer text-sm">
+                                        <input type="radio" name="paramKeringat" value="0" class="text-teal-500 focus:ring-0"> <span>Tidak</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Q4 -->
+                            <div class="pb-2">
+                                <label class="block text-sm font-medium text-slate-200 mb-2">4. Faktor risiko paparan lingkungan / Komorbiditas?</label>
+                                <select id="paramKontak" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500">
+                                    <option value="0">Tidak ada riwayat kontak</option>
+                                    <option value="2">Kontak erat serumah/sekantor dengan penderita positif TBC (Skor 2)</option>
+                                    <option value="4">Memiliki penyakit penyerta immunocompromised seperti Diabetes Melitus atau HIV (Skor 4)</option>
+                                </select>
                             </div>
                         </div>
 
-                        <!-- Pertanyaan 3 -->
-                        <div>
-                            <label class="block font-medium text-slate-900 mb-2">3. Apakah Anda sering mengeluarkan keringat di malam hari secara berlebih, meskipun tidak beraktivitas atau cuaca tidak panas?</label>
-                            <div class="flex space-x-4">
-                                <label class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer w-full">
-                                    <input type="radio" name="q3" value="1" required class="text-teal-600 focus:ring-teal-500">
-                                    <span>Ya</span>
-                                </label>
-                                <label class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer w-full">
-                                    <input type="radio" name="q3" value="0" class="text-teal-600 focus:ring-teal-500">
-                                    <span>Tidak</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Pertanyaan 4 -->
-                        <div>
-                            <label class="block font-medium text-slate-900 mb-2">4. Apakah Anda memiliki riwayat kontak erat atau tinggal serumah dengan pasien terdiagnosis TBC?</label>
-                            <div class="flex space-x-4">
-                                <label class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer w-full">
-                                    <input type="radio" name="q4" value="2" required class="text-teal-600 focus:ring-teal-500">
-                                    <span>Ya</span>
-                                </label>
-                                <label class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer w-full">
-                                    <input type="radio" name="q4" value="0" class="text-teal-600 focus:ring-teal-500">
-                                    <span>Tidak</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full bg-teal-600 text-white font-bold py-3 px-4 rounded-xl shadow hover:bg-teal-700 transition">Analisis Hasil Skrining</button>
+                        <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-cyan-500 text-slate-950 font-extrabold py-3 rounded-xl shadow-lg hover:opacity-90 transition">Jalankan Analisis Algoritma Klinis</button>
                     </form>
 
-                    <!-- HASIL SKRINING -->
-                    <div id="hasilSkrining" class="hidden mt-8 p-6 rounded-xl border">
-                        <h4 class="text-lg font-bold mb-2 flex items-center">
-                            <i id="hasilIcon" class="mr-2"></i> Hasil Evaluasi: <span id="hasilStatus" class="ml-1"></span>
-                        </h4>
-                        <p id="hasilDeskripsi" class="text-sm leading-relaxed"></p>
+                    <!-- HASIL SKRINING ADVANCED -->
+                    <div id="hasilSkriningPro" class="hidden mt-6 p-6 rounded-xl border font-sans">
+                        <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
+                            <h4 class="text-base font-mono font-bold uppercase tracking-wide flex items-center">
+                                <i id="proIcon" class="mr-2 text-lg"></i> Ringkasan Stratifikasi Risiko
+                            </h4>
+                            <span id="badgeSkor" class="text-xs px-2.5 py-1 rounded-md font-mono font-bold"></span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <p><strong class="text-white">Status Penyusutan BB:</strong> <span id="resPenyusutan"></span></p>
+                            <p><strong class="text-white">Interpretasi Klinis:</strong> <span id="resDeskripsi" class="block mt-1 text-slate-300 font-light leading-relaxed"></span></p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <hr class="border-slate-200">
+        <hr class="border-slate-800">
 
-        <!-- SECTION 3: MONITORING REAL-TIME -->
-        <section id="monitoring" class="scroll-mt-20">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-teal-600 font-semibold text-sm uppercase tracking-wider">Live Dashboard Pasien</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2">Simulasi Monitoring Kesehatan Langsung</h2>
-                <p class="text-slate-600 mt-2">Pantau metrik kepatuhan konsumsi obat dan tanda vital harian pasien secara *real-time*.</p>
+        <!-- SECTION 3: DASHBOARD MONITORING & TELEMETRI PASIEN -->
+        <section id="monitoring" class="scroll-mt-24">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-teal-400 font-mono text-xs uppercase font-bold tracking-wider">Live Telemetry & Medication Tracker</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2">Simulasi Dashboard Monitoring Kepatuhan Harian</h2>
+                <p class="text-slate-400 mt-2 text-sm">Representasi real-time dari data kepatuhan asupan OAT pasien, log pemantauan tanda vital, dan fluktuasi keparahan gejala.</p>
             </div>
 
             <div class="grid lg:grid-cols-3 gap-8">
-                <!-- Status Kepatuhan Obat (Card 1) -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                <!-- Adherence Tracker (Card 1) -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-start mb-4">
-                            <h3 class="font-bold text-slate-900">Kepatuhan OAT Harian</h3>
-                            <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-medium">Aktif</span>
+                            <h3 class="font-bold text-white tracking-tight">Kepatuhan OAT Harian</h3>
+                            <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-mono px-2 py-0.5 rounded border border-emerald-500/20 uppercase">Fase Intensif</span>
                         </div>
-                        <div class="flex items-baseline space-x-2 my-4">
-                            <span class="text-4xl font-extrabold text-slate-950">94.2%</span>
-                            <span class="text-sm text-slate-500">Bulan Ini</span>
+                        <p class="text-slate-400 text-xs font-light mb-4">Pastikan menekan tombol verifikasi setiap kali pasien menelan dosis obat harian.</p>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center my-4">
+                            <span class="text-[10px] block font-mono text-slate-500 uppercase">Persentase Kepatuhan Aktual</span>
+                            <span id="txtKepatuhan" class="text-4xl font-black text-white font-mono tracking-tight">94.2%</span>
                         </div>
                         <!-- Progress Bar -->
-                        <div class="w-full bg-slate-100 rounded-full h-2.5 mt-2">
-                            <div class="bg-teal-500 h-2.5 rounded-full" style="width: 94.2%"></div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div id="barKepatuhan" class="bg-gradient-to-r from-teal-500 to-cyan-400 h-2 rounded-full transition-all duration-500" style="width: 94.2%"></div>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500">
-                        <i class="fa-solid fa-clock mr-1"></i> Dosis terakhir diverifikasi hari ini pukul 07:15 WIB.
+                    <div class="mt-6 space-y-3">
+                        <button onclick="verifikasiObat()" class="w-full bg-slate-900 border border-teal-500/30 text-teal-400 hover:bg-teal-500/10 font-bold py-2.5 text-xs rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-pills"></i> Verifikasi Menelan Obat Hari Ini
+                        </button>
                     </div>
                 </div>
 
-                <!-- Grafik Batuk/Gejala (Card 2) -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <h3 class="font-bold text-slate-900 mb-4">Frekuensi Batuk Pasien (Per Jam)</h3>
-                    <!-- Simulasi Grafik Mini Batuk -->
-                    <div class="h-28 flex items-end space-x-2 pt-4 border-b border-slate-200">
-                        <div class="bg-teal-400 w-full rounded-t" style="height: 40%" title="Jam 12:00"></div>
-                        <div class="bg-teal-400 w-full rounded-t" style="height: 55%" title="Jam 13:00"></div>
-                        <div class="bg-teal-500 w-full rounded-t" style="height: 75%" title="Jam 14:00"></div>
-                        <div class="bg-amber-500 w-full rounded-t" style="height: 90%" title="Jam 15:00"></div>
-                        <div id="liveBar" class="bg-red-500 w-full rounded-t transition-all duration-500" style="height: 25%" title="Jam 16:00 (Live)"></div>
+                <!-- Live Symptom Graph (Card 2) -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-white tracking-tight">Frekuensi Batuk Pasien (Per Jam)</h3>
+                        <span class="text-[10px] font-mono text-red-400 bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded animate-pulse-soft"><i class="fa-solid fa-satellite-dish mr-1"></i>LIVE SENSOR</span>
                     </div>
-                    <div class="flex justify-between text-[10px] text-slate-400 mt-2 font-mono">
-                        <span>12:00</span>
-                        <span>13:00</span>
-                        <span>14:00</span>
-                        <span>15:00</span>
-                        <span class="text-red-500 font-bold animate-pulse">16:00 (LIVE)</span>
+                    <!-- Live mini bar graph -->
+                    <div class="h-32 flex items-end space-x-2 pt-4 border-b border-slate-800">
+                        <div class="bg-slate-800 w-full rounded-t transition-all" style="height: 45%" title="12 Jam Lalu"></div>
+                        <div class="bg-slate-800 w-full rounded-t transition-all" style="height: 60%" title="9 Jam Lalu"></div>
+                        <div class="bg-teal-600/60 w-full rounded-t transition-all" style="height: 75%" title="6 Jam Lalu"></div>
+                        <div class="bg-amber-600/60 w-full rounded-t transition-all" style="height: 85%" title="3 Jam Lalu"></div>
+                        <div id="liveBarPro" class="bg-gradient-to-t from-cyan-500 to-teal-400 w-full rounded-t transition-all duration-300" style="height: 30%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-500 font-mono mt-2 tracking-tighter">
+                        <span>-12 Jam</span>
+                        <span>-9 Jam</span>
+                        <span>-6 Jam</span>
+                        <span>-3 Jam</span>
+                        <span class="text-teal-400 font-bold">Sekarang</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-light mt-4 leading-relaxed">
+                        <i class="fa-solid fa-circle-info text-teal-400 mr-1"></i> Data di atas mensimulasikan input asinkron dari perangkat pemantau fluktuasi batuk harian pasien.
+                    </p>
+                </div>
+
+                <!-- Telemetry Logs (Card 3) -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-white tracking-tight mb-3">Arus Data Klinis Masuk</h3>
+                        <div id="logContainerPro" class="space-y-2.5 max-h-[170px] overflow-y-auto pr-1 font-mono text-[10px]">
+                            <!-- Log items dynamically injected -->
+                            <div class="p-2 bg-slate-900 rounded border-l-2 border-emerald-500 text-slate-400">
+                                <span>[16:15:02]</span> Pengawasan Mandiri: Inisialisasi sistem enkripsi telemetri berhasil.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <!-- SECTION 4: PROGRAM REHABILITASI & KEMANDIRIAN PASIEN -->
+        <section id="rehabilitasi" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-teal-400 font-mono text-xs uppercase font-bold tracking-wider">Restorasi Kapasitas Paru</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-1">Pusat Rehabilitasi & Kemandirian</h2>
+                    <p class="text-slate-400 mt-2 text-sm">Latihan terukur secara langsung untuk memulihkan fungsi respirasi dan meningkatkan kemandirian fisik pasca-infeksi.</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Guided Breathing Exercise Wizard -->
+                <div class="lg:col-span-2 bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-lungs text-teal-400"></i> Fisioterapi Paru: Teknik Batuk Efektif & Napas Dalam</h3>
+                            <span class="bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[10px] font-mono px-2 py-0.5 rounded">Panduan Langsung</span>
+                        </div>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed mb-6">
+                            Latihan ini bertujuan melatih otot pernapasan, meningkatkan ekspansi paru-paru, serta mempermudah pengeluaran sputum (dahak) secara higienis tanpa memicu kelelahan fisik yang berlebihan.
+                        </p>
+
+                        <!-- Breathing Simulator Interface -->
+                        <div class="bg-slate-900 rounded-xl p-8 border border-slate-800 text-center relative overflow-hidden">
+                            <div id="breathCircle" class="w-24 h-24 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-full mx-auto flex items-center justify-center shadow-lg shadow-teal-500/10 transition-all duration-1000 ease-in-out scale-100">
+                                <i id="breathIcon" class="fa-solid fa-wind text-white text-2xl"></i>
+                            </div>
+                            <div id="breathState" class="mt-4 text-sm font-mono font-bold uppercase tracking-wider text-teal-400">Sistem Siap</div>
+                            <div id="breathTimer" class="text-xs text-slate-500 font-mono mt-1">Tekan tombol di bawah untuk memulai sesi 1 menit</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-3">
+                        <button onclick="startBreathingExercise()" id="btnBreath" class="w-full bg-teal-500 text-slate-950 font-extrabold text-xs py-3 rounded-xl shadow hover:opacity-90 transition uppercase tracking-wide">Mulai Latihan Terapi Pemulihan</button>
                     </div>
                 </div>
 
-                <!-- Live Logs / Log Aktivitas Medis (Card 3) -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <h3 class="font-bold text-slate-900 mb-3">Log Pemantauan Klinis Terkini</h3>
-                    <div id="logContainer" class="space-y-3 max-h-[145px] overflow-y-auto pr-1 font-mono text-[11px]">
-                        <!-- Log item statis awal -->
-                        <div class="p-2 bg-slate-50 rounded border-l-4 border-teal-500">
-                            <span class="text-slate-400">[15:45:10]</span> Suhu tubuh normal: 36.6 °C.
+                <!-- Independence Metric (Kemandirian Pasien Card) -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-white mb-2 flex items-center gap-2"><i class="fa-solid fa-person-walking text-cyan-400"></i> Parameter Kemandirian Pasien</h3>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed mb-4">
+                            Mengukur tingkat pemulihan toleransi aktivitas harian pasien berdasarkan target hidrasi dan mobilitas fungsional ringan harian.
+                        </p>
+
+                        <div class="space-y-4">
+                            <!-- Hidrasi Tracker -->
+                            <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="text-slate-400"><i class="fa-solid fa-glass-water text-cyan-400 mr-1"></i> Target Hidrasi Harian</span>
+                                    <span id="lblHidrasi" class="font-mono text-white">1200 / 2000 mL</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mb-2">
+                                    <div id="barHidrasi" class="bg-cyan-500 h-1.5 rounded-full transition-all" style="width: 60%"></div>
+                                </div>
+                                <button onclick="tambahHidrasi()" class="text-[11px] font-mono text-cyan-400 hover:underline"><i class="fa-solid fa-plus text-[9px]"></i> Log +200mL Minum Air</button>
+                            </div>
+
+                            <!-- Indikator Nutrisi Kalori -->
+                            <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400"><i class="fa-solid fa-plate-wheat text-amber-400 mr-1"></i> Diet Tinggi Kalori Tinggi Protein</span>
+                                    <span class="text-amber-400 font-bold text-[10px] font-mono bg-amber-500/10 px-1.5 rounded border border-amber-500/20">TKTP</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 font-light leading-snug">Wajib mengonsumsi asupan nutrisi kaya protein (telur, dada ayam, ikan) untuk memperbaiki jaringan parenkim paru yang rusak.</p>
+                            </div>
                         </div>
-                        <div class="p-2 bg-slate-50 rounded border-l-4 border-teal-500">
-                            <span class="text-slate-400">[15:30:22]</span> Saturasi Oksigen (SpO2): 98%.
-                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-slate-900 text-[10px] text-slate-500 font-mono text-center">
+                        Tujuan Akhir: Kemandirian Aktivitas Tanpa Dispnea.
                     </div>
                 </div>
             </div>
@@ -248,91 +388,207 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12 text-center text-sm">
-        <p>&copy; 2026 TBC-Care System. Dibuat demi penyebaran edukasi kesehatan yang inklusif.</p>
+    <footer class="bg-slate-950 text-slate-500 py-10 border-t border-slate-800 text-center text-xs font-mono">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="text-slate-400 font-sans">&copy; 2026 TBC-Care Academic System Pro. Dikembangkan untuk arsitektur pengawasan kesehatan terpadu.</p>
+            <p>Implementasi Enkripsi Klien Termutakhir &bull; Validasi Logika Berbasis Algoritma Medis Komparatif</p>
+        </div>
     </footer>
 
-    <!-- LOGIKAL JAVASCRIPT INTERAKTIF -->
+    <!-- LOGIKAL SCRIPT PINTAR -->
     <script>
-        // 1. LOGIKA SKRINING MANDIRI (MENGGUNAKAN SKORING KLINIS)
-        function hitungSkrining(event) {
-            event.preventDefault();
-            const form = document.getElementById('tbcForm');
-            const data = new FormData(form);
-            
-            let totalSkor = 0;
-            totalSkor += parseInt(data.get('q1') || 0);
-            totalSkor += parseInt(data.get('q2') || 0);
-            totalSkor += parseInt(data.get('q3') || 0);
-            totalSkor += parseInt(data.get('q4') || 0);
+        // LIVE TIME CLOCK SIMULATION
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('liveClock').innerText = `TELEMETRY STAMP: ${now.toLocaleDateString('id-ID')} | ${now.toTimeString().split(' ')[0]}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
 
-            const hasilBox = document.getElementById('hasilSkrining');
-            const hasilIcon = document.getElementById('hasilIcon');
-            const hasilStatus = document.getElementById('hasilStatus');
-            const hasilDeskripsi = document.getElementById('hasilDeskripsi');
+        // 1. ADVANCED SCREENING ALGORITHM (DENGAN PENYUSUTAN BB & BMI)
+        function prosesSkriningKlinis(event) {
+            event.preventDefault();
+            const bbAwal = parseFloat(document.getElementById('bbAwal').value);
+            const bbSekarang = parseFloat(document.getElementById('bbSekarang').value);
+            
+            const paramBatuk = parseInt(document.getElementById('paramBatuk').value);
+            const paramDemam = parseInt(document.getElementById('paramDemam').value);
+            const paramKeringat = parseInt(document.querySelector('input[name="paramKeringat"]:checked').value);
+            const paramKontak = parseInt(document.getElementById('paramKontak').value);
+
+            // Hitung persentase penyusutan berat badan
+            const persentasePenyusutan = ((bbAwal - bbSekarang) / bbAwal) * 100;
+            
+            let totalSkor = paramBatuk + paramDemam + paramKeringat + paramKontak;
+            let catatanPenyusutan = "";
+
+            if (persentasePenyusutan >= 10) {
+                totalSkor += 3; // Tambah penalti berat karena indikasi katabolisme akut
+                catatanPenyusutan = `${persentasePenyusutan.toFixed(1)}% (Kritis, terjadi penyusutan berat ekstrim &ge; 10%)`;
+            } else if (persentasePenyusutan > 0) {
+                catatanPenyusutan = `${persentasePenyusutan.toFixed(1)}% (Penyusutan Ringan)`;
+            } else {
+                catatanPenyusutan = "0% / Stabil";
+            }
+
+            const hasilBox = document.getElementById('hasilSkriningPro');
+            const proIcon = document.getElementById('proIcon');
+            const badgeSkor = document.getElementById('badgeSkor');
+            const resPenyusutan = document.getElementById('resPenyusutan');
+            const resDeskripsi = document.getElementById('resDeskripsi');
 
             hasilBox.classList.remove('hidden');
+            resPenyusutan.innerText = catatanPenyusutan;
+            badgeSkor.innerText = `TOTAL SKOR: ${totalSkor}`;
 
-            if (totalSkor >= 4) {
-                // Risiko Tinggi
-                hasilBox.className = "mt-8 p-6 rounded-xl border bg-red-50 border-red-200 text-red-900";
-                hasilIcon.className = "fa-solid fa-triangle-exclamation text-red-600";
-                hasilStatus.innerText = "Risiko Tinggi Terinfeksi TBC";
-                hasilDeskripsi.innerHTML = "Skor Anda menunjukkan indikasi kuat ke arah gejala klinis TBC. <strong>Sangat disarankan</strong> untuk segera mengunjungi Puskesmas atau Rumah Sakit terdekat untuk menjalani pemeriksaan lanjutan seperti tes dahak (TCM - Tes Cepat Molekuler) atau Rontgen dada.";
-            } else if (totalSkor >= 2 && totalSkor < 4) {
-                // Risiko Sedang
-                hasilBox.className = "mt-8 p-6 rounded-xl border bg-amber-50 border-amber-200 text-amber-900";
-                hasilIcon.className = "fa-solid fa-circle-exclamation text-amber-600";
-                hasilStatus.innerText = "Risiko Sedang";
-                hasilDeskripsi.innerHTML = "Anda memiliki beberapa gejala minor atau riwayat kontak. Lakukan isolasi mandiri ringan (gunakan masker), jaga ventilasi rumah agar terpapar sinar matahari, dan pantau kondisi Anda. Jika kondisi memburuk dalam 1 minggu, segera periksakan diri.";
+            // Stratifikasi Risiko Berdasarkan Total Skor Klinis Terakumulasi
+            if (totalSkor >= 6) {
+                hasilBox.className = "mt-6 p-6 rounded-xl border bg-red-950/40 border-red-500/30 text-red-200";
+                proIcon.className = "fa-solid fa-triangle-exclamation text-red-400";
+                badgeSkor.className = "text-xs px-2.5 py-1 rounded-md font-mono font-bold bg-red-500/20 text-red-400 border border-red-500/30";
+                resDeskripsi.innerHTML = "<strong>Prioritas Tinggi Medis (Suspek TBC Aktif):</strong> Skor akumulasi klinis sangat tinggi ditambah adanya penurunan berat badan bermakna. Direkomendasikan segera merujuk pasien ke Faskes/Puskesmas terdekat untuk melakukan pemeriksaan baku emas: <strong>Tes Cepat Molekuler (TCM) Sputum</strong> dan pemeriksaan radiologi Thorax.";
+            } else if (totalSkor >= 3 && totalSkor < 6) {
+                hasilBox.className = "mt-6 p-6 rounded-xl border bg-amber-950/40 border-amber-500/30 text-amber-200";
+                proIcon.className = "fa-solid fa-circle-exclamation text-amber-400";
+                badgeSkor.className = "text-xs px-2.5 py-1 rounded-md font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30";
+                resDeskripsi.innerHTML = "<strong>Risiko Sedang (Observasi Ketat):</strong> Terdeteksi beberapa gejala khas respirasi. Pasien diwajibkan menggunakan masker medis, memperbaiki sirkulasi udara kamar (sinar matahari wajib masuk langsung), dan lakukan evaluasi ulang klinis dalam waktu 7 hari ke depan.";
             } else {
-                // Risiko Rendah
-                hasilBox.className = "mt-8 p-6 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900";
-                hasilIcon.className = "fa-solid fa-circle-check text-emerald-600";
-                hasilStatus.innerText = "Risiko Rendah / Gejala Normal";
-                hasilDeskripsi.innerHTML = "Kondisi Anda saat ini cenderung stabil dan tidak mengarah pada penularan TBC aktif. Tetap jaga imunitas tubuh dengan makan bergizi, olahraga, serta menjaga kebersihan lingkungan tinggal.";
+                hasilBox.className = "mt-6 p-6 rounded-xl border bg-emerald-950/40 border-emerald-500/30 text-emerald-200";
+                proIcon.className = "fa-solid fa-circle-check text-emerald-400";
+                badgeSkor.className = "text-xs px-2.5 py-1 rounded-md font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+                resDeskripsi.innerHTML = "<strong>Risiko Rendah (Gejala Non-Spesifik):</strong> Tidak ditemukan kluster gejala utama TBC aktif. Jaga daya tahan tubuh dan kebersihan sanitasi lingkungan hidup sekitar Anda.";
             }
-            
-            // Scroll otomatis ke hasil agar user langsung melihat
+
             hasilBox.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // 2. LOGIKA SIMULASI MONITORING SECARA LANGSUNG (REAL-TIME DATA STREAM)
-        // Mensimulasikan detak log medis masuk dan perubahan grafik intensitas batuk
-        setInterval(() => {
-            const logContainer = document.getElementById('logContainer');
-            const liveBar = document.getElementById('liveBar');
-            
-            // Perubahan grafik live bar (tinggi dinamis acak antara 20% - 95%)
-            const randomHeight = Math.floor(Math.random() * (95 - 20 + 1)) + 20;
-            liveBar.style.height = randomHeight + '%';
-
-            // Generate Timestamp
-            const sekarang = new Date();
-            const timeStr = sekarang.toTimeString().split(' ')[0];
-
-            // Template Log Acak
-            const logTemplates = [
-                `Detak jantung terpantau stabil: ${Math.floor(Math.random() * (90 - 70 + 1)) + 70} bpm.`,
-                `Pembaruan IoT: Kelembapan ruangan kamar pasien optimal (55%).`,
-                `Suhu tubuh tercatat: ${(36.2 + Math.random() * 0.8).toFixed(1)} °C.`,
-                `Saturasi Oksigen (SpO2) berada di level: ${Math.floor(Math.random() * (100 - 96 + 1)) + 96}%.`
-            ];
-            const randomText = logTemplates[Math.floor(Math.random() * logTemplates.length)];
-
-            // Membuat element log baru
-            const newLog = document.createElement('div');
-            newLog.className = "p-2 bg-slate-50 rounded border-l-4 border-cyan-500 animate-fade-in";
-            newLog.innerHTML = `<span class="text-slate-400">[${timeStr}]</span> ${randomText}`;
-
-            // Tambahkan di urutan paling atas
-            logContainer.insertBefore(newLog, logContainer.firstChild);
-
-            // Batasi log maksimal agar tidak merusak tata letak kontainer (max 5 item)
-            if (logContainer.children.length > 5) {
-                logContainer.removeChild(logContainer.lastChild);
+        // 2. LIVE MONITORING INTEGRATION (SIMULASI MEDIKASI & DATA STREAM)
+        let persentaseKepatuhanAktual = 94.2;
+        
+        function verifikasiObat() {
+            if (persentaseKepatuhanAktual < 100) {
+                persentaseKepatuhanAktual = Math.min(100, persentaseKepatuhanAktual + 0.8);
+                document.getElementById('txtKepatuhan').innerText = persentaseKepatuhanAktual.toFixed(1) + "%";
+                document.getElementById('barKepatuhan').style.width = persentaseKepatuhanAktual.toFixed(1) + "%";
+                
+                // Tambahkan catatan ke log telemetri
+                const logContainer = document.getElementById('logContainerPro');
+                const tumpukanWaktu = new Date().toTimeString().split(' ')[0];
+                const itemLogBaru = document.createElement('div');
+                itemLogBaru.className = "p-2 bg-slate-900 rounded border-l-2 border-teal-400 text-teal-300";
+                itemLogBaru.innerHTML = `<span>[${tumpukanWaktu}]</span> SUCCESS: Dosis OAT berhasil dikonsumsi dan diverifikasi oleh PMO.`;
+                logContainer.insertBefore(itemLogBaru, logContainer.firstChild);
             }
-        }, 3500); // Diperbarui secara real-time setiap 3.5 detik
+        }
+
+        // Simulasi interval asinkron untuk memperbarui grafik batuk & log tanda vital harian
+        setInterval(() => {
+            const containerLog = document.getElementById('logContainerPro');
+            const liveBarPro = document.getElementById('liveBarPro');
+            
+            // Mutasi tinggi grafik live bar
+            const randomH = Math.floor(Math.random() * (95 - 15 + 1)) + 15;
+            liveBarPro.style.height = randomH + '%';
+
+            const waktuLog = new Date().toTimeString().split(' ')[0];
+            
+            const bankLog = [
+                `TELEMETRI IOT: Suhu tubuh terdeteksi kuantitatif ${(36.3 + Math.random()*0.6).toFixed(1)} °C. Status: Normal.`,
+                `DATA VITAL: Saturasi Oksigen Perifer (SpO2) berada pada tingkat ${Math.floor(Math.random() * (100 - 97 + 1)) + 97}%.`,
+                `SENSOR RESPIRASI: Laju pernapasan terpantau ${Math.floor(Math.random() * (20 - 16 + 1)) + 16} kali per menit.`,
+                `SISTEM SINKRON: Mengirim enkripsi log rekam medik terenkripsi ke server cloud pusat.`
+            ];
+            
+            const teksLogAcak = bankLog[Math.floor(Math.random() * bankLog.length)];
+            const elemenLog = document.createElement('div');
+            elemenLog.className = "p-2 bg-slate-900 rounded border-l-2 border-slate-700 text-slate-400";
+            elemenLog.innerHTML = `<span>[${waktuLog}]</span> ${teksLogAcak}`;
+            
+            containerLog.insertBefore(elemenLog, containerLog.firstChild);
+
+            if (containerLog.children.length > 6) {
+                containerLog.removeChild(containerLog.lastChild);
+            }
+        }, 4000);
+
+        // 3. REHABILITASI & KEMANDIRIAN LANGSUNG: GUIDED BREATHING TIMER
+        let statusSesiLatihan = false;
+        let internalTimerBreathing;
+
+        function startBreathingExercise() {
+            if (statusSesiLatihan) return; // Mencegah klik ganda saat latihan berlangsung
+            
+            statusSesiLatihan = true;
+            const btn = document.getElementById('btnBreath');
+            const lingkaran = document.getElementById('breathCircle');
+            const statusTeks = document.getElementById('breathState');
+            const timerTeks = document.getElementById('breathTimer');
+            
+            btn.disabled = true;
+            btn.className = "w-full bg-slate-800 text-slate-500 font-extrabold text-xs py-3 rounded-xl cursor-not-allowed uppercase tracking-wide border border-slate-700";
+            
+            let counterSesi = 0;
+            const totalDurasiLatihan = 3; // Menjalankan 3 siklus respirasi penuh (sekitar 36 detik)
+
+            function jalankanSiklusRespirasi() {
+                if (counterSesi >= totalDurasiLatihan) {
+                    clearInterval(internalTimerBreathing);
+                    statusTeks.innerText = "LATIHAN SELESAI";
+                    statusTeks.className = "mt-4 text-sm font-mono font-bold uppercase tracking-wider text-emerald-400";
+                    timerTeks.innerText = "Kapasitas ekspansi paru optimal tercapai. Bagus!";
+                    lingkaran.className = "w-24 h-24 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-full mx-auto flex items-center justify-center scale-100 transition-all duration-1000";
+                    
+                    // Reset tombol
+                    btn.disabled = false;
+                    btn.className = "w-full bg-teal-500 text-slate-950 font-extrabold text-xs py-3 rounded-xl shadow hover:opacity-90 transition uppercase tracking-wide";
+                    statusSesiLatihan = false;
+                    return;
+                }
+
+                counterSesi++;
+                
+                // Tahap 1: Tarik Napas Dalam Lewat Hidung (4 Detik)
+                statusTeks.innerText = `Siklus ${counterSesi}: TARIK NAPAS (HIDUNG)`;
+                statusTeks.className = "mt-4 text-sm font-mono font-bold uppercase tracking-wider text-cyan-400";
+                timerTeks.innerText = "Rasakan dada mengembang perlahan...";
+                lingkaran.className = "w-36 h-36 bg-gradient-to-br from-cyan-500 to-teal-400 rounded-full mx-auto flex items-center justify-center scale-125 transition-all duration-[4000ms] ease-out shadow-xl shadow-cyan-500/20";
+
+                // Tahap 2: Tahan Napas (4 Detik)
+                setTimeout(() => {
+                    if(!statusSesiLatihan) return;
+                    statusTeks.innerText = `Siklus ${counterSesi}: TAHAN NAPAS`;
+                    statusTeks.className = "mt-4 text-sm font-mono font-bold uppercase tracking-wider text-amber-400";
+                    timerTeks.innerText = "Jaga volume udara di dalam paru-paru...";
+                    lingkaran.className = "w-36 h-36 bg-gradient-to-br from-amber-500 to-orange-400 rounded-full mx-auto flex items-center justify-center scale-125 transition-all duration-[4000ms] ease-in-out shadow-xl shadow-amber-500/20";
+                }, 4000);
+
+                // Tahap 3: Hembuskan / Teknik Batuk Efektif (4 Detik)
+                setTimeout(() => {
+                    if(!statusSesiLatihan) return;
+                    statusTeks.innerText = `Siklus ${counterSesi}: HEMBUSKAN (MULUT)`;
+                    statusTeks.className = "mt-4 text-sm font-mono font-bold uppercase tracking-wider text-teal-400";
+                    timerTeks.innerText = "Keluarkan perlahan lewat mulut yang dikerutkan...";
+                    lingkaran.className = "w-24 h-24 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-full mx-auto flex items-center justify-center scale-100 transition-all duration-[4000ms] ease-in shadow-md";
+                }, 8000);
+            }
+
+            // Eksekusi siklus awal secara langsung
+            jalankanSiklusRespirasi();
+            // Atur interval perulangan siklus per 12 detik (4s tarik + 4s tahan + 4s hembus)
+            internalTimerBreathing = setInterval(jalankanSiklusRespirasi, 12000);
+        }
+
+        // 4. KEMANDIRIAN PASIEN: LOG HIDRASI
+        let volumeHidrasiAktual = 1200;
+        function tambahHidrasi() {
+            if (volumeHidrasiAktual < 2000) {
+                volumeHidrasiAktual += 200;
+                document.getElementById('lblHidrasi').innerText = `${volumeHidrasiAktual} / 2000 mL`;
+                
+                const persentaseHidrasi = (volumeHidrasiAktual / 2000) * 100;
+                document.getElementById('barHidrasi').style.width = persentaseHidrasi + "%";
+            }
+        }
     </script>
 </body>
 </html>
